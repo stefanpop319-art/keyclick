@@ -1,0 +1,19 @@
+# Build output
+KeyClick10FF.app/
+
+# Sound files are not distributed with the repo (see sounds/README.md)
+sounds/*
+!sounds/README.md
+
+# Local-only files
+.claude/
+.DS_Store
+_backup-original/
+
+# Captures of a third-party website, kept locally for reference only
+10ff-evidence.json
+page-inspect.json
+page-inspect-scripts.json
+
+# Install notes written for one machine
+macos/FIRST-LAUNCH.md

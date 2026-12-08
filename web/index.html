@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>KeyClick — Studio</title>
+  <script>
+    // Apply saved theme before first paint to avoid a flash.
+    try {
+      const t = JSON.parse(localStorage.getItem("keyclick.settings") || "{}").theme;
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="led" aria-hidden="true"></span>
+        <span class="wordmark">KeyClick</span>
+        <span class="engrave brand-sub">Studio</span>
+      </div>
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Schimbă tema">
+        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg>
+        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1Z"/></svg>
+      </button>
+    </header>
+
+    <main class="instrument">
+      <section class="packs-section" aria-labelledby="packs-title">
+        <div class="section-head">
+          <h2 class="engrave" id="packs-title">Profil sunet</h2>
+          <span class="section-note" id="pack-note">Click pe un profil ca să-l asculți</span>
+        </div>
+        <div class="packs" id="packs" role="radiogroup" aria-labelledby="packs-title"></div>
+      </section>
+
+      <section class="stage" aria-label="Încearcă sunetul">
+        <div class="section-head">
+          <span class="engrave">Încearcă</span>
+          <div class="combo" id="combo" title="În modul Mid, fiecare cuvânt corect urcă tonul">
+            <span class="engrave">Combo</span>
+            <div class="combo-meter" id="combo-meter" aria-hidden="true"></div>
+            <output class="combo-num" id="stat-combo" aria-live="off">0</output>
+          </div>
+        </div>
+        <label class="typing" id="typing" for="typing-input">
+          <span class="visually-hidden">Scrie cuvintele afișate ca să auzi sunetul. Spațiu trece la cuvântul următor.</span>
+          <div class="words-viewport" aria-hidden="true">
+            <div class="words" id="words">
+              <span class="caret" id="caret"></span>
+            </div>
+          </div>
+          <span class="focus-hint">Dă click aici sau apasă orice tastă</span>
+        </label>
+        <input
+          id="typing-input"
+          class="typing-input"
+          type="text"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-describedby="typing-help"
+        />
+      </section>
+
+      <section class="keyboard" id="keyboard" aria-hidden="true"></section>
+
+      <section class="controls" aria-label="Setări">
+        <fieldset class="seg" id="mode-seg">
+          <legend class="engrave">Mod</legend>
+          <div class="seg-track">
+            <label title="Taste + combo pe cuvinte corecte"><input type="radio" name="mode" value="mid" checked /><span>Mid<span class="seg-sub"> · taste + combo</span></span></label>
+            <label title="Doar taste"><input type="radio" name="mode" value="low" /><span>Low<span class="seg-sub"> · doar taste</span></span></label>
+          </div>
+        </fieldset>
+
+        <div class="control">
+          <span class="engrave" id="click-label">Click mouse</span>
+          <label class="switch">
+            <input type="checkbox" id="click-sound" role="switch" aria-labelledby="click-label" checked />
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="control control-volume">
+          <label class="engrave" for="volume">Volum</label>
+          <div class="volume-row">
+            <input type="range" id="volume" min="0" max="1" step="0.05" value="0.3" />
+            <output class="num num-sm" id="vol-label" for="volume" aria-live="off">30%</output>
+          </div>
+        </div>
+
+        <button class="btn" id="reset-btn" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 1.8-4.3M4 3.5v3.2h3.2"/></svg>
+          Cuvinte noi
+        </button>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p id="typing-help"><kbd>Esc</kbd> cuvinte noi · profilul 10FastFingers are sunet separat pe fiecare tastă</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
